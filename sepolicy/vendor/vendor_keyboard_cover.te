@@ -1,0 +1,11 @@
+type vendor_keyboard_cover, domain;
+type vendor_keyboard_cover_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_keyboard_cover)
+
+allow vendor_keyboard_cover vendor_shell_exec:file rx_file_perms;
+allow vendor_keyboard_cover vendor_toolbox_exec:file rx_file_perms;
+
+allow vendor_keyboard_cover sysfs_keyboard_cover:dir r_dir_perms;
+allow vendor_keyboard_cover sysfs_keyboard_cover:lnk_file read;
+allow vendor_keyboard_cover sysfs_keyboard_cover:file rw_file_perms;

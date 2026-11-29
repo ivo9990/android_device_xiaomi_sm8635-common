@@ -22,3 +22,9 @@ sh_binary {
     src: "init.pen.events.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.keyboard_cover.sh",
+    src: "init.keyboard_cover.sh",
+    vendor: true,
+}

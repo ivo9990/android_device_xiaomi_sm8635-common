@@ -23,6 +23,17 @@ on post-fs-data
     chown system system /sys/class/backlight/DP2-backlight/brightness
     chown system system /sys/class/backlight/DP2-backlight/max_brightness
 
+service vendor.keyboard-cover /vendor/bin/init.keyboard_cover.sh
+    class core
+    user root
+    group root
+    oneshot
+
+# Xiaomi touch telemetry daemon; it spins a CPU core at 100% once the
+# keyboard cover's input nodes are gone (see init.keyboard_cover.sh)
+on property:init.svc.toucheventcheck=running
+    stop toucheventcheck
+
 service vendor.pen-events /vendor/bin/init.pen.events.sh
     class late_start
     user root

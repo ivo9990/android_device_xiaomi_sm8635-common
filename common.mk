@@ -172,6 +172,7 @@ PRODUCT_PACKAGES += \
 
 # Init
 PRODUCT_PACKAGES += \
+    init.keyboard_cover.sh \
     init.pen.events.sh \
     init.qcom.recovery.rc \
     init.sm8635.rc

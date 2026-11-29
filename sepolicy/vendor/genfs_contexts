@@ -4,6 +4,10 @@ genfscon sysfs /module/camera/parameters/ife_mqs_node1         u:object_r:vendor
 
 # Keyboard
 genfscon sysfs /devices/virtual/keyboard/keypad/keyboard_status_param    u:object_r:sysfs_keyboard_status:s0
+genfscon sysfs /devices/virtual/nanodev/nanodev0/_version176x          u:object_r:sysfs_keyboard_cover:s0
+genfscon sysfs /bus/hid/devices                                       u:object_r:sysfs_keyboard_cover:s0
+genfscon sysfs /bus/hid/drivers/hid-generic                           u:object_r:sysfs_keyboard_cover:s0
+genfscon sysfs /bus/hid/drivers/hid-multitouch                        u:object_r:sysfs_keyboard_cover:s0
 
 # Perf
 genfscon proc /perflock_records    u:object_r:vendor_proc_perflock_records:s0
