@@ -28,7 +28,9 @@ public class KeyboardUtilsService extends Service {
         if (mInputManager == null) {
             mInputManager = (InputManager) getSystemService(Context.INPUT_SERVICE);
         }
-        setKeyboardEnabled(false);
+        // Don't disable the keyboard here: init.keyboard_cover.sh only exposes the
+        // cover's input devices while a cover is connected, and disabling them
+        // left a connected cover unable to type.
     }
 
     @Override
