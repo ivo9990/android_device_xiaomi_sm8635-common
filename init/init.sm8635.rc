@@ -30,8 +30,9 @@ service vendor.keyboard-cover /vendor/bin/init.keyboard_cover.sh
     oneshot
 
 # Xiaomi touch telemetry daemon; it spins a CPU core at 100% once the
-# keyboard cover's input nodes are gone (see init.keyboard_cover.sh)
-on property:init.svc.toucheventcheck=running
+# keyboard cover's input nodes are gone (see init.keyboard_cover.sh).
+# Stopping it before class main starts keeps it from starting at all.
+on boot
     stop toucheventcheck
 
 service vendor.pen-events /vendor/bin/init.pen.events.sh
